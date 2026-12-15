@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noel 2026 – Đăng ký chọn team | Arup HCMC</title>
+<style>
+:root{--bg:#f6f4ef;--card:#ffffff;--bd:#e2ddd3;--tx:#1f2328;--mut:#5d6470;--red:#b3261e;--green:#1b6b3a;--gold:#a86b00;--blue:#1d4ed8;--chip:#f1ede4}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c1f24;--bd:#343a43;--tx:#e9ebee;--mut:#a6aebb;--red:#ff8a80;--green:#6fdc8c;--gold:#ffc266;--blue:#8ab4ff;--chip:#262a31}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+header.hero{background:linear-gradient(135deg,#8e1b14,#b3261e 55%,#1b6b3a);color:#fff;border-radius:14px;padding:20px 18px;margin-bottom:14px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.3rem,4vw,1.9rem)}
+.hero .info{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;opacity:.95}
+.hero .cd{margin-top:10px;font-weight:600;background:rgba(255,255,255,.15);display:inline-block;padding:4px 10px;border-radius:999px}
+.bar-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:.85rem;color:var(--mut)}
+.mode{padding:3px 10px;border-radius:999px;border:1px solid currentColor;font-weight:600}
+.mode.demo{color:var(--gold)}.mode.live{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:.8rem;color:var(--mut)}.stat .v{font-size:1.35rem;font-weight:700}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.panel h2{margin:0 0 10px;font-size:1.05rem}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:.83rem;color:var(--mut)}
+label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--tx);font-size:.9rem}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px;width:100%;min-width:0}
+input[type=checkbox]{width:18px;height:18px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 12px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;padding:10px 16px}
+@media (prefers-color-scheme:dark){button.pri{color:#121417}}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.msg{min-height:1.4em;margin-top:8px;font-size:.9rem}
+.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.toolbar input{flex:1 1 220px;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.hit{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.card .hd{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.card .tn{font-weight:700;overflow-wrap:anywhere}
+.badge{font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.b-low{color:var(--gold)}.b-ok{color:var(--green)}.b-full{color:var(--blue)}
+.prog{height:6px;background:var(--chip);border-radius:4px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--green)}
+ul.mem{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+ul.mem li{display:flex;align-items:center;gap:6px;background:var(--chip);border-radius:6px;padding:5px 8px;font-size:.88rem}
+ul.mem li .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+ul.mem li.match{outline:2px solid var(--blue)}
+ul.mem li button{padding:2px 7px;font-size:.75rem}
+.cap{color:var(--red);font-weight:700}
+.empty{color:var(--mut);font-size:.82rem;font-style:italic}
+details.panel summary{cursor:pointer;font-weight:600}
+details.panel[open] summary{margin-bottom:10px}
+.hint{font-size:.82rem;color:var(--mut);margin:6px 0 0}
+footer{color:var(--mut);font-size:.8rem;text-align:center;padding:10px 0 24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🎄 Noel 2026 – Đăng ký chọn team</h1>
+    <div class="info">
+      <span>📅 Thứ Tư, 23/12/2026</span>
+      <span>🕓 16:00 trò chơi · 16:30 ăn uống &amp; công bố kết quả</span>
+      <span>📍 Level 17, Arup HCMC</span>
+    </div>
+    <div class="cd" id="countdown" aria-live="polite">Đang tải…</div>
+  </header>
+
+  <div class="bar-top">
+    <span><span class="mode" id="mode">…</span></span>
+    <span><span id="updated">Chưa tải dữ liệu</span> · <button type="button" id="btnRefresh">⟳ Làm mới</button></span>
+  </div>
+
+  <div class="stats" id="stats" aria-live="polite"></div>
+
+  <section class="panel" aria-labelledby="h-join">
+    <h2 id="h-join">✍️ Tham gia đội</h2>
+    <form class="form" id="formJoin" novalidate>
+      <label>Chọn đội<select id="jTeam" required></select></label>
+      <label>Họ và tên<input id="jName" maxlength="60" autocomplete="name" placeholder="VD: Nguyen Van A" required></label>
+      <label>Mã PIN cá nhân (4–6 số)<input id="jPin" inputmode="numeric" pattern="\d{4,6}" maxlength="6" autocomplete="off" placeholder="Dùng khi muốn rời đội" required></label>
+      <label class="chk"><input type="checkbox" id="jCap"> Tôi muốn làm đội trưởng</label>
+      <button type="submit" class="pri" id="btnJoin">+ Tham gia</button>
+    </form>
+    <div class="msg" id="msgJoin" aria-live="polite"></div>
+    <p class="hint">Mỗi đội tối thiểu <b class="vMin">5</b>, tối đa <b class="vMax">10</b> người. Người đầu tiên vào đội sẽ là đội trưởng (★) nếu chưa ai nhận. Hãy nhớ mã PIN để tự rời hoặc đổi đội.</p>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="🔍 Tìm tên của bạn hoặc tên đội…" aria-label="Tìm kiếm">
+    <button type="button" id="btnCsv">⬇ Xuất CSV</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <details class="panel" style="margin-top:14px">
+    <summary>🚪 Rời đội / đổi đội</summary>
+    <form class="form" id="formLeave" novalidate>
+      <label>Họ và tên đã đăng ký<input id="lName" maxlength="60" required></label>
+      <label>Mã PIN<input id="lPin" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
+      <button type="submit" id="btnLeave">Rời đội</button>
+    </form>
+    <div class="msg" id="msgLeave" aria-live="polite"></div>
+    <p class="hint">Muốn đổi đội: rời đội hiện tại rồi đăng ký lại vào đội mới.</p>
+  </details>
+
+  <details class="panel">
+    <summary>🔐 Dành cho BTC</summary>
+    <form class="form" id="formAdmin" novalidate>
+      <label>Mã BTC<input id="aKey" type="password" autocomplete="off"></label>
+      <button type="submit" id="btnAdmin">Bật chế độ BTC</button>
+    </form>
+    <div class="msg" id="msgAdmin" aria-live="polite"></div>
+    <p class="hint">Khi bật, mỗi thành viên có nút ★ (đặt làm đội trưởng) và ✕ (xóa). BTC vẫn chỉnh được sau hạn đăng ký.</p>
+  </details>
+
+  <footer>Arup HCMC · Community &amp; Place · Noel 2026</footer>
+</div>
+
+<script>
+/* =================== CẤU HÌNH =================== */
+const CONFIG = {
+  // Dán URL Web App của Google Apps Script (kết thúc bằng /exec).
+  // Để trống '' => chạy CHẾ ĐỘ DEMO (dữ liệu chỉ lưu trên trình duyệt của máy này).
+  API_URL: 'https://script.google.com/macros/s/AKfycbz_m48MSVa8SjI478Lykh5r_C_8Ddw_lzgSzzXRompCTw5bR528-PoIIiaNON9yjF9y/exec',
+  REFRESH_SECONDS: 20,
+  // Các giá trị dưới chỉ dùng cho chế độ DEMO. Chế độ thật lấy từ Code.gs.
+  DEMO: {
+    MIN: 5, MAX: 10, DEADLINE: '2026-12-18T23:59:00+07:00', ADMIN_KEY: 'admin',
+    TEAMS: ['Team 01 – Reindeer','Team 02 – Snowflake','Team 03 – Jingle Bells','Team 04 – Gingerbread','Team 05 – Candy Cane','Team 06 – Mistletoe','Team 07 – Snowman','Team 08 – Holly','Team 09 – Star','Team 10 – Sleigh','Team 11 – Elf','Team 12 – Stocking','Team 13 – Pine Tree','Team 14 – Hot Cocoa','Team 15 – Santa']
+  }
+};
+
+/* =================== BACKEND =================== */
+const cleanName = s => String(s || '').replace(/\s+/g, ' ').trim();
+const nameKey = s => cleanName(s).normalize('NFC').toLowerCase();
+
+function remoteApi(url) {
+  async function parse(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    if (!d || !Array.isArray(d.teams)) throw new Error('Phản hồi không hợp lệ');
+    return d;
+  }
+  return {
+    live: true,
+    getState: () => fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' }).then(parse),
+    // Không đặt Content-Type để tránh CORS preflight (Apps Script không hỗ trợ OPTIONS)
+    post: body => fetch(url, { method: 'POST', body: JSON.stringify(body) }).then(parse)
+  };
+}
+
+function demoApi(cfg) {
+  const KEY = 'noel2026-demo-v1';
+  let rows = [];
+  try { rows = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(rows)) rows = []; } catch (e) { rows = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} };
+  const closed = () => new Date() > new Date(cfg.DEADLINE);
+  const state = () => ({
+    min: cfg.MIN, max: cfg.MAX, deadline: cfg.DEADLINE, closed: closed(),
+    teams: cfg.TEAMS.map(t => ({ name: t, members: rows.filter(r => r.team === t).map(r => ({ name: r.name, captain: !!r.captain })) }))
+  });
+  const ok = m => ({ ok: true, message: m }), err = e => ({ ok: false, error: e });
+  const isAdmin = b => !!b.adminKey && b.adminKey === cfg.ADMIN_KEY;
+  function removeRow(r) {
+    rows.splice(rows.indexOf(r), 1);
+    if (r.captain) { const n = rows.find(x => x.team === r.team); if (n) n.captain = true; }
+  }
+  const actions = {
+    join(b) {
+      if (closed()) return err('Đã hết hạn đăng ký. Vui lòng liên hệ BTC.');
+      const name = cleanName(b.name);
+      if (name.length < 2) return err('Vui lòng nhập họ tên (ít nhất 2 ký tự).');
+      if (name.length > 60) return err('Họ tên quá dài (tối đa 60 ký tự).');
+      const pin = String(b.pin || '');
+      if (!/^\d{4,6}$/.test(pin)) return err('Mã PIN phải gồm 4–6 chữ số.');
+      if (!cfg.TEAMS.includes(b.team)) return err('Đội không hợp lệ.');
+      const ex = rows.find(r => nameKey(r.name) === nameKey(name));
+      if (ex) return err('"' + name + '" đã có trong ' + ex.team + '. Muốn đổi đội, hãy rời đội cũ trước.');
+      const mem = rows.filter(r => r.team === b.team);
+      if (mem.length >= cfg.MAX) return err(b.team + ' đã đủ ' + cfg.MAX + ' người, vui lòng chọn đội khác.');
+      const hasCap = mem.some(r => r.captain);
+      const captain = !hasCap && (mem.length === 0 || !!b.wantCaptain);
+      rows.push({ team: b.team, name, pin, captain });
+      let m = 'Đã thêm ' + name + ' vào ' + b.team + '.';
+      if (captain) m += ' Bạn là đội trưởng ★'; else if (b.wantCaptain && hasCap) m += ' (Đội đã có đội trưởng.)';
+      return ok(m);
+    },
+    leave(b) {
+      if (closed()) return err('Đã hết hạn đăng ký, không thể tự rời đội. Vui lòng liên hệ BTC.');
+      const r = rows.find(x => nameKey(x.name) === nameKey(b.name));
+      if (!r) return err('Không tìm thấy "' + cleanName(b.name) + '" trong danh sách.');
+      if (r.pin !== String(b.pin || '')) return err('Sai mã PIN.');
+      removeRow(r); return ok('Đã xóa ' + r.name + ' khỏi ' + r.team + '.');
+    },
+    checkAdmin(b) { return isAdmin(b) ? ok('Đã bật chế độ BTC.') : err('Sai mã BTC.'); },
+    setCaptain(b) {
+      if (!isAdmin(b)) return err('Sai mã BTC.');
+      const t = rows.find(r => r.team === b.team && nameKey(r.name) === nameKey(b.name));
+      if (!t) return err('Không tìm thấy thành viên.');
+      rows.forEach(r => { if (r.team === b.team) r.captain = (r === t); });
+      return ok(t.name + ' là đội trưởng của ' + b.team + '.');
+    },
+    remove(b) {
+      if (!isAdmin(b)) return err('Sai mã BTC.');
+      const r = rows.find(x => x.team === b.team && nameKey(x.name) === nameKey(b.name));
+      if (!r) return err('Không tìm thấy thành viên.');
+      removeRow(r); return ok('Đã xóa ' + r.name + ' khỏi ' + r.team + '.');
+    }
+  };
+  return {
+    live: false,
+    getState: async () => state(),
+    post: async b => { const fn = actions[b.action]; const res = fn ? fn(b) : err('Hành động không hợp lệ.'); save(); return Object.assign(res, state()); }
+  };
+}
+
+/* =================== UI =================== */
+(function () {
+  const api = CONFIG.API_URL.trim() ? remoteApi(CONFIG.API_URL.trim()) : demoApi(CONFIG.DEMO);
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let S = null, adminKey = '', busy = false, query = '';
+
+  $('mode').textContent = api.live ? '● Trực tuyến – dữ liệu dùng chung' : '● DEMO – dữ liệu chỉ lưu trên máy này';
+  $('mode').className = 'mode ' + (api.live ? 'live' : 'demo');
+
+  function setMsg(el, text, good) { el.textContent = text || ''; el.className = 'msg ' + (text ? (good ? 'ok' : 'err') : ''); }
+  function setBusy(b) { busy = b; document.querySelectorAll('button').forEach(x => { x.disabled = b; }); }
+
+  function apply(d) {
+    S = d;
+    $('updated').textContent = 'Cập nhật lúc ' + new Date().toLocaleTimeString('vi-VN');
+    render();
+  }
+
+  async function refresh(silent) {
+    if (busy) return;
+    try { apply(await api.getState()); }
+    catch (e) { if (!silent) $('updated').textContent = '⚠️ Không tải được dữ liệu (' + e.message + ')'; }
+  }
+
+  async function send(body, msgEl) {
+    if (busy) return null;
+    setBusy(true);
+    try {
+      const d = await api.post(body);
+      apply(d);
+      setMsg(msgEl, d.ok ? d.message : d.error, d.ok);
+      return d;
+    } catch (e) {
+      setMsg(msgEl, 'Lỗi kết nối: ' + e.message + '. Vui lòng thử lại.', false);
+      return null;
+    } finally { setBusy(false); render(); }
+  }
+
+  function render() {
+    if (!S) return;
+    const min = S.min, max = S.max;
+    document.querySelectorAll('.vMin').forEach(e => e.textContent = min);
+    document.querySelectorAll('.vMax').forEach(e => e.textContent = max);
+
+    // Dropdown
+    const sel = $('jTeam'), keep = sel.value;
+    sel.innerHTML = S.teams.map(t => {
+      const n = t.members.length, full = n >= max;
+      return '<option value="' + esc(t.name) + '"' + (full ? ' disabled' : '') + '>' + esc(t.name) + ' (' + n + '/' + max + ')' + (full ? ' – đã đủ' : '') + '</option>';
+    }).join('');
+    const keepTeam = S.teams.find(t => t.name === keep && t.members.length < max);
+    const firstOpen = S.teams.find(t => t.members.length < max);
+    if (keepTeam) sel.value = keepTeam.name; else if (firstOpen) sel.value = firstOpen.name;
+
+    // Stats
+    let total = 0, valid = 0, full = 0, noCap = 0;
+    S.teams.forEach(t => { const n = t.members.length; total += n; if (n >= min) valid++; if (n >= max) full++; if (n && !t.members.some(m => m.captain)) noCap++; });
+    const free = S.teams.length * max - total;
+    $('stats').innerHTML =
+      stat('Tổng số người', total) + stat('Đội hợp lệ (≥' + min + ')', valid + '/' + S.teams.length) +
+      stat('Đội đã đủ ' + max, full) + stat('Chỗ còn trống', free) + (noCap ? stat('Đội chưa có đội trưởng', noCap) : '');
+
+    // Grid
+    const q = nameKey(query);
+    $('grid').innerHTML = S.teams.map(t => {
+      const n = t.members.length;
+      const cls = n >= max ? 'b-full' : n >= min ? 'b-ok' : 'b-low';
+      const st = n >= max ? 'Đã đủ' : n >= min ? 'Hợp lệ' : 'Thiếu ' + (min - n);
+      const teamHit = q && nameKey(t.name).includes(q);
+      let anyMember = false;
+      const items = t.members.map(m => {
+        const hit = q && nameKey(m.name).includes(q); if (hit) anyMember = true;
+        const admin = adminKey ? (m.captain ? '' : '<button type="button" data-act="setCaptain" data-team="' + esc(t.name) + '" data-name="' + esc(m.name) + '" aria-label="Đặt ' + esc(m.name) + ' làm đội trưởng">★</button>') +
+          '<button type="button" data-act="remove" data-team="' + esc(t.name) + '" data-name="' + esc(m.name) + '" aria-label="Xóa ' + esc(m.name) + '">✕</button>' : '';
+        return '<li class="' + (hit ? 'match' : '') + '"><span class="nm">' + (m.captain ? '<span class="cap" title="Đội trưởng">★ </span>' : '') + esc(m.name) + '</span>' + admin + '</li>';
+      }).join('');
+      const hide = q && !teamHit && !anyMember;
+      return '<div class="card' + ((teamHit || anyMember) ? ' hit' : '') + '"' + (hide ? ' hidden' : '') + '>' +
+        '<div class="hd"><span class="tn">' + esc(t.name) + '</span><span class="badge ' + cls + '">' + n + '/' + max + ' · ' + st + '</span></div>' +
+        '<div class="prog"><span style="width:' + Math.min(100, Math.round(n / max * 100)) + '%"></span></div>' +
+        (n ? '<ul class="mem">' + items + '</ul>' : '<div class="empty">Chưa có thành viên</div>') +
+        (n < max && !S.closed ? '<button type="button" data-act="pick" data-team="' + esc(t.name) + '">+ Chọn đội này</button>' : '') +
+        '</div>';
+    }).join('');
+
+    $('btnJoin').disabled = busy || S.closed || !firstOpen;
+    tick();
+  }
+
+  function stat(k, v) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; }
+
+  function tick() {
+    if (!S) return;
+    const ms = new Date(S.deadline) - new Date();
+    if (isNaN(ms)) { $('countdown').textContent = ''; return; }
+    if (ms <= 0 || S.closed) { $('countdown').textContent = '⛔ Đã hết hạn đăng ký – liên hệ BTC nếu cần thay đổi'; return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    $('countdown').textContent = '⏳ Hạn chốt team: ' + new Date(S.deadline).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short' }) + ' · còn ' + d + ' ngày ' + h + ' giờ ' + m + ' phút';
+  }
+
+  /* ---- Events ---- */
+  $('formJoin').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = cleanName($('jName').value), pin = $('jPin').value.trim();
+    if (name.length < 2) return setMsg($('msgJoin'), 'Vui lòng nhập họ tên.', false);
+    if (!/^\d{4,6}$/.test(pin)) return setMsg($('msgJoin'), 'Mã PIN phải gồm 4–6 chữ số.', false);
+    const d = await send({ action: 'join', team: $('jTeam').value, name, pin, wantCaptain: $('jCap').checked }, $('msgJoin'));
+    if (d && d.ok) { $('jName').value = ''; $('jPin').value = ''; $('jCap').checked = false; }
+  });
+
+  $('formLeave').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = cleanName($('lName').value), pin = $('lPin').value.trim();
+    if (!name || !pin) return setMsg($('msgLeave'), 'Nhập họ tên và mã PIN.', false);
+    if (!confirm('Xác nhận rời đội cho "' + name + '"?')) return;
+    const d = await send({ action: 'leave', name, pin }, $('msgLeave'));
+    if (d && d.ok) { $('lName').value = ''; $('lPin').value = ''; }
+  });
+
+  $('formAdmin').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (adminKey) { adminKey = ''; $('btnAdmin').textContent = 'Bật chế độ BTC'; setMsg($('msgAdmin'), 'Đã tắt chế độ BTC.', true); render(); return; }
+    const key = $('aKey').value;
+    if (!key) return setMsg($('msgAdmin'), 'Nhập mã BTC.', false);
+    const d = await send({ action: 'checkAdmin', adminKey: key }, $('msgAdmin'));
+    if (d && d.ok) { adminKey = key; $('aKey').value = ''; $('btnAdmin').textContent = 'Tắt chế độ BTC'; render(); }
+  });
+
+  $('grid').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const act = b.dataset.act, team = b.dataset.team, name = b.dataset.name;
+    if (act === 'pick') { $('jTeam').value = team; $('jName').focus(); $('jName').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (act === 'remove' && !confirm('Xóa "' + name + '" khỏi ' + team + '?')) return;
+    await send({ action: act, team, name, adminKey }, $('msgAdmin'));
+  });
+
+  $('search').addEventListener('input', e => { query = e.target.value; render(); });
+  $('btnRefresh').addEventListener('click', () => refresh(false));
+
+  $('btnCsv').addEventListener('click', () => {
+    if (!S) return;
+    const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const lines = ['Đội,STT,Họ tên,Đội trưởng,Số người đội,Trạng thái'];
+    S.teams.forEach(t => {
+      const n = t.members.length, st = n >= S.min ? 'Hợp lệ' : 'Thiếu ' + (S.min - n);
+      if (!n) lines.push([q(t.name), '', '', '', 0, q(st)].join(','));
+      t.members.forEach((m, i) => lines.push([q(t.name), i + 1, q(m.name), m.captain ? 'Có' : '', n, q(st)].join(',')));
+    });
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'Noel2026_DanhSachTeam.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  refresh(false);
+  setInterval(() => { if (!document.hidden) refresh(true); }, Math.max(10, CONFIG.REFRESH_SECONDS) * 1000);
+  setInterval(tick, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(true); });
+})();
+</script>
+</body>
+</html>
